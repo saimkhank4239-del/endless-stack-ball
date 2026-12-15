@@ -52,8 +52,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # 'packages: ""' stops the action from installing the obsolete "tools" package.
+      # It still installs the modern command-line tools; the SDK packages we need
+      # are installed in the next step.
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: Install Android SDK packages
         run: |
